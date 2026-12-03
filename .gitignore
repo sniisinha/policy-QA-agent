@@ -1,0 +1,21 @@
+# Secrets: the course API key lives here and must never be published
+.env
+.env.*
+
+# Session history and agent scratch space from local runs
+.sessions/
+.agent_scratch/
+
+# Policy corpus: downloaded source pages (BU pages are copyrighted) and the
+# chunks built from them; rebuild with policy/ingest.py
+policy/corpus/raw/
+policy/corpus/chunks.json
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor clutter
+.DS_Store
+.vscode/
+.idea/
