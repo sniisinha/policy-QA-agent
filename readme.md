@@ -58,7 +58,24 @@ Settings are read from environment variables:
 | `AGENT_MAX_CALLS` | optional; model-call cap per run (default 110) |
 | `AGENT_STREAM` | optional; `0` disables token streaming (default on) |
 
-For local development, the settings can also go in a `.env` file next to `llm_client.py` (it is gitignored). Environment variables always take priority.
+**`QWEN_API_KEY`** is sent as `Authorization: Bearer <key>` on every request, so its value depends on the server behind `OPENAI_BASE_URL`:
+
+| Server | Value |
+|---|---|
+| Hosted endpoint or provider (vLLM behind an API gateway, OpenRouter, DeepInfra, ...) | The API key that service issued you, exactly as given |
+| Your own vLLM server started with `--api-key <secret>` | That same `<secret>` |
+| Local llama.cpp (`llama-server`) or vLLM without `--api-key` | Any non-empty placeholder, e.g. `local`; the server ignores it, but the agent refuses to start without a value |
+
+```bash
+# hosted endpoint
+export OPENAI_BASE_URL="https://<your-endpoint>/v1" MODEL="Qwen/Qwen3-14B" QWEN_API_KEY="<your key>"
+# local llama.cpp server
+export OPENAI_BASE_URL="http://127.0.0.1:8080/v1" MODEL="Qwen3-14B" QWEN_API_KEY="local"
+```
+
+Keep real keys out of the code and the repository: pass them as environment variables or put them in `.env`. The key is also removed from the environment of the programs the agent runs with `run_python`.
+
+For local development, the settings can also go in a `.env` file next to `llm_client.py` (it is gitignored), one `NAME=value` per line, for example `QWEN_API_KEY=<your key>`. Environment variables always take priority.
 
 Optional: `AGENT_DEBUG=1` writes a step-by-step trace to stderr; `AGENT_TRACE=<path>` appends every raw model reply to a file.
 
