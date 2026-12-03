@@ -1,4 +1,4 @@
-"""Minimal client for the course Qwen3-14B endpoint (OpenAI-compatible).
+"""Minimal client for an OpenAI-compatible endpoint serving Qwen3-14B.
 
 Uses only the Python standard library. Configuration comes from the
 environment (OPENAI_BASE_URL, MODEL, QWEN_API_KEY); a local .env file is
@@ -14,12 +14,11 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-DEFAULT_BASE_URL = "https://llm.montii.me/v1"
 DEFAULT_MODEL = "Qwen/Qwen3-14B"
 
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 
-# The grader allows at most 120 successful model calls per run; stop well short.
+# Safety cap on successful model calls per run (override with AGENT_MAX_CALLS).
 MAX_CALLS = int(os.environ.get("AGENT_MAX_CALLS", "110"))
 # Stream tokens (SSE). Keeps long generations (e.g. a whole program) from hitting
 # proxy timeouts; set AGENT_STREAM=0 to use plain JSON responses.
@@ -55,7 +54,9 @@ def config():
     key = _setting("QWEN_API_KEY")
     if not key:
         raise RuntimeError("QWEN_API_KEY is not set")
-    base_url = _setting("OPENAI_BASE_URL", DEFAULT_BASE_URL).rstrip("/")
+    base_url = (_setting("OPENAI_BASE_URL") or "").rstrip("/")
+    if not base_url:
+        raise RuntimeError("OPENAI_BASE_URL is not set (the OpenAI-compatible endpoint serving Qwen3-14B)")
     return base_url, _setting("MODEL", DEFAULT_MODEL), key
 
 
@@ -85,7 +86,7 @@ def chat(messages, tools=None, max_tokens=4096, temperature=0.0, timeout=120, re
         "Authorization": f"Bearer {key}",
         "Content-Type": "application/json",
         # Cloudflare blocks the default "Python-urllib" UA (error 1010).
-        "User-Agent": "cs598-hw1-agent/0.1",
+        "User-Agent": "qwen-file-agent/0.1",
     }
 
     deadline = time.monotonic() + timeout

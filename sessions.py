@@ -15,7 +15,7 @@ from pathlib import Path
 
 try:
     import fcntl
-except ImportError:  # non-POSIX: no locking (the grader runs calls sequentially)
+except ImportError:  # non-POSIX: no locking (calls for one session run one at a time)
     fcntl = None
 
 MAX_RESULT_CHARS = 1500
@@ -25,12 +25,12 @@ MAX_HISTORY_CHARS = 40_000
 
 def session_dir():
     """AGENT_SESSION_DIR, else .sessions/ next to this file, else the system temp dir.
-    Never the task workspace: the grader checks it for unexpected files."""
+    Never the task workspace, so no unexpected files appear there."""
     candidates = []
     if os.environ.get("AGENT_SESSION_DIR"):
         candidates.append(Path(os.environ["AGENT_SESSION_DIR"]))
     candidates.append(Path(__file__).resolve().parent / ".sessions")
-    candidates.append(Path(tempfile.gettempdir()) / "hw1-agent-sessions")
+    candidates.append(Path(tempfile.gettempdir()) / "qwen-file-agent-sessions")
     for d in candidates:
         try:
             d.mkdir(parents=True, exist_ok=True)

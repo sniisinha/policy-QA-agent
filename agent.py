@@ -18,9 +18,9 @@ from llm_client import CallLimitError, ContextLengthError, chat
 from prompts import LONG_TASK_PROMPT, LONG_TOOLS, SYSTEM_PROMPT, TOOLS
 from tools import SCRATCH_DIR as SCRATCH, ToolError, Workspace, remove_scratch, snapshot
 
-TIME_BUDGET = 160    # seconds; Checkpoint 1/2 tasks are killed at 180
+TIME_BUDGET = 160    # seconds per normal task (finishes well within 3 minutes)
 MAX_STEPS = 15
-# Checkpoint 3 long tasks (programming/debugging) have 300 s and up to 120 model calls.
+# Long tasks (programming/debugging) get a larger time, step and call budget.
 LONG_TIME_BUDGET = int(os.environ.get("AGENT_LONG_BUDGET", "270"))
 LONG_MAX_STEPS = 100
 LONG_READ_CAP = 20_000      # characters per read_file call in long tasks
@@ -30,7 +30,7 @@ PROMPT_TOKEN_TARGET = 26_000
 KEEP_RECENT_RESULTS = 6
 LONG_MAX_OUTPUT = 4096      # tokens per reply in long tasks (a whole program fits)
 # Qwen3's recommended non-thinking sampling; greedy decoding can loop endlessly on
-# long generations. Checkpoint 1/2 tasks keep temperature 0 (deterministic).
+# long generations. Normal tasks keep temperature 0 (deterministic).
 LONG_SAMPLING = {"top_p": 0.8, "top_k": 20, "min_p": 0}
 LONG_TEMPERATURE = 0.7
 DEBUG = os.environ.get("AGENT_DEBUG") == "1"
@@ -178,7 +178,7 @@ def check_finish(ws, mentioned, actions, nudged):
 
 
 # ---------------------------------------------------------------------------
-# Checkpoint 3: long tasks
+# Long tasks
 # ---------------------------------------------------------------------------
 
 REPORT_KEY = re.compile(r"^\s*\d+\.\s+`([A-Za-z_]\w*)`\s*[-\u2013\u2014:]+\s*(.*)$", re.MULTILINE)
@@ -188,9 +188,9 @@ INT_HINT = re.compile(r"\b(count|counts|number of|how many|integer|ms|millisecon
 
 
 def detect_long_task(prompt, root):
-    """Programming/debugging tasks (Checkpoint 3): a long prompt that asks for a program
-    or a JSON report, or works on logs. Decided from the prompt alone, so a TASK.md in a
-    Checkpoint 1/2 workspace cannot switch on the longer 270 s budget (their limit is 180 s)."""
+    """Programming/debugging tasks: a long prompt that asks for a program or a JSON
+    report, or works on logs. Decided from the prompt alone, so files that happen to be in
+    the workspace (such as a TASK.md) cannot move a simple task onto the longer 270 s budget."""
     return len(prompt) > 1000 and bool(re.search(r"`[\w./-]+\.(py|json)`|\blogs/", prompt))
 
 

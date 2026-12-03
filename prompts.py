@@ -262,9 +262,9 @@ TOOLS = [
 
 
 # ===========================================================================
-# Checkpoint 3: long tasks (programming and debugging).
+# Long tasks (programming and debugging).
 # Appended to SYSTEM_PROMPT, and LONG_TOOLS replaces TOOLS, only when the agent
-# detects a long task. Checkpoint 1/2 requests keep the prompt and tools above.
+# detects a long task. All other requests keep the prompt and tools above.
 # ===========================================================================
 
 LONG_TASK_PROMPT = """
