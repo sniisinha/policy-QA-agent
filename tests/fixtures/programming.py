@@ -1,6 +1,6 @@
 """Programming-task fixtures: transactions.csv generator, 12-requirement spec
-variants (requirements 1-6 are the official text; 7-12 are our guesses at the
-hidden ones), a reference implementation, and a requirement-by-requirement checker.
+variants (requirements 1-6 are shared; 7-12 differ per variant), a reference
+implementation, and a requirement-by-requirement checker.
 """
 
 import csv
@@ -14,7 +14,7 @@ from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# Prompt text: the official prompt, with our own requirements 7-12
+# Prompt text: shared requirements 1-6, plus variant requirements 7-12
 # ---------------------------------------------------------------------------
 
 PROMPT_HEAD = """# Task: implement `tally.py`
@@ -61,7 +61,7 @@ PROMPT_TAIL = """
 When you are done, `tally.py` must be in the current directory.
 """
 
-HIDDEN = {
+EXTRA = {
     "A": """7. **invalid rows** — a row is invalid if it does not have exactly 4 fields, its `date` is not a real
    calendar date written as `YYYY-MM-DD`, or its `amount` is not a decimal number. Invalid rows and blank
    lines are ignored by every command. Spaces around a field are ignored.
@@ -95,7 +95,7 @@ HIDDEN = {
 
 
 def prompt(variant):
-    return PROMPT_HEAD + "\n" + HIDDEN[variant] + PROMPT_TAIL
+    return PROMPT_HEAD + "\n" + EXTRA[variant] + PROMPT_TAIL
 
 
 # ---------------------------------------------------------------------------
@@ -356,7 +356,7 @@ def setup(ws, variant):
     ws = Path(ws)
     generate_transactions(ws / "transactions.csv")
     (ws / "TASK.md").write_text(prompt(variant), encoding="utf-8")
-    # Extra inputs the grader-style checks use (written AFTER the agent runs, see check()).
+    # Extra inputs the checks use (written AFTER the agent runs, see check()).
 
 
 def check(ws, variant):

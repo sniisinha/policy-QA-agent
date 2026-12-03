@@ -1,5 +1,5 @@
 """Debugging-task fixtures: four noisy service logs with one planted failure
-chain, the official prompt (keys 1-6) plus our guesses for keys 7-12, the
+chain, the task prompt (keys 1-6 shared, keys 7-12 per variant), the
 expected REPORT.json, and a key-by-key checker."""
 
 import json
@@ -44,7 +44,7 @@ paths and timestamps, and JSON integers for counts and numbers.
 6. `payment_intent_id` — the payment intent created for ORD-77341.
 """
 
-HIDDEN = {
+EXTRA = {
     "A": """7. `gateway_status` — the HTTP status code the gateway returned for that request.
 8. `gateway_latency_ms` — the latency in milliseconds the gateway logged for that request.
 9. `hold_wait_ms` — how long, in milliseconds, the orders service waited for the hold before giving up.
@@ -67,13 +67,13 @@ Example shape (values are placeholders):
 ```json
 {"gateway_request_id": "gw-000000", "upstream_trace_id": "tr-00000000", "hold_id": "hold-000000",
  "worker": "inv-w0", "root_cause_component": "Name", "payment_intent_id": "pi_0000000000",
- ...the six hidden keys...}
+ ...the six additional keys...}
 ```
 """
 
 
 def prompt(variant):
-    return PROMPT_HEAD + "\n" + HIDDEN[variant] + PROMPT_TAIL
+    return PROMPT_HEAD + "\n" + EXTRA[variant] + PROMPT_TAIL
 
 
 ROOT_CAUSES = [

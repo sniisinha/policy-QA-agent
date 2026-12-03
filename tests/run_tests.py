@@ -1,4 +1,4 @@
-"""Run the agent on every test case the way the grader does.
+"""Run the agent on every test case end to end, one process per turn.
 
   python3 tests/run_tests.py                 # all cases, 1 run each
   python3 tests/run_tests.py -n 3            # 3 runs per case
