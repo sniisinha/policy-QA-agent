@@ -33,7 +33,7 @@ from qa_prompts import (ANSWER_PROMPT, GATE_PROMPT, REPAIR_NOTE, REVIEW_PROMPT, 
                         SYSTEM)
 from verify_citations import check_claims  # noqa: E402
 
-# Seconds for the whole answer / for one model call. The defaults suit the course server;
+# Seconds for the whole answer / for one model call. The defaults suit a hosted GPU server;
 # a local llama.cpp server on a laptop reads prompts ~10x slower, so raise both there.
 TIME_BUDGET = int(os.environ.get("POLICY_TIME_BUDGET", "150"))
 CALL_TIMEOUT = int(os.environ.get("POLICY_CALL_TIMEOUT", "60"))

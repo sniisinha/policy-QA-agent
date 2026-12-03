@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 CORPUS = HERE / "corpus"
 RAW = CORPUS / "raw"
 # Some of the sites reject the default "Python-urllib" user agent.
-USER_AGENT = "Mozilla/5.0 (policy-corpus-fetch; coursework)"
+USER_AGENT = "Mozilla/5.0 (policy-corpus-fetch)"
 TIMEOUT = 90
 RETRIES = 3
 MIN_BYTES = 10_000   # anything smaller is an error page or bot challenge, not the document
