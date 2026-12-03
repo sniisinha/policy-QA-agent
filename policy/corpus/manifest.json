@@ -1,0 +1,151 @@
+{
+  "retrieved": "2026-11-19",
+  "documents": [
+    {
+      "id": "gdpr",
+      "title": "Regulation (EU) 2016/679 (General Data Protection Regulation)",
+      "short": "GDPR",
+      "publisher": "European Union, Official Journal L 119, 4.5.2016",
+      "format": "gdpr",
+      "file": "gdpr.xhtml",
+      "url": "http://publications.europa.eu/resource/celex/32016R0679",
+      "status": "in force",
+      "effective": "2018-05-25",
+      "license": "EU legal texts: free reuse with source acknowledged (Commission Decision 2011/833/EU)"
+    },
+    {
+      "id": "fr-2023-12340",
+      "title": "Interagency Guidance on Third-Party Relationships: Risk Management (final, 2023)",
+      "short": "Interagency Third-Party Risk Guidance (2023)",
+      "publisher": "Federal Reserve, FDIC, OCC - Federal Register 88 FR 37920",
+      "format": "federal_register",
+      "file": "fr-2023-12340-third-party-risk.html",
+      "url": "https://www.federalregister.gov/documents/2023/06/09/2023-12340/interagency-guidance-on-third-party-relationships-risk-management",
+      "status": "in force",
+      "effective": "2023-06-06",
+      "license": "US federal government work, public domain"
+    },
+    {
+      "id": "fr-2026-18859",
+      "title": "Proposed Third-Party Risk Management Guidance (2026)",
+      "short": "Proposed Third-Party Risk Guidance (2026)",
+      "publisher": "Federal banking agencies - Federal Register, 2026-09-15",
+      "format": "federal_register",
+      "file": "fr-2026-18859-proposed-third-party-risk.html",
+      "url": "https://www.federalregister.gov/documents/2026/09/15/2026-18859/proposed-third-party-risk-management-guidance",
+      "status": "proposed",
+      "effective": null,
+      "supersedes_if_final": "fr-2023-12340",
+      "license": "US federal government work, public domain"
+    },
+    {
+      "id": "ecfr-12cfr30b",
+      "title": "12 CFR Part 30, Appendix B - Interagency Guidelines Establishing Information Security Standards",
+      "short": "12 CFR Part 30 App. B",
+      "publisher": "OCC - Electronic Code of Federal Regulations",
+      "format": "ecfr",
+      "file": "ecfr-12cfr30-appB-info-security.html",
+      "url": "https://www.ecfr.gov/current/title-12/part-30/appendix-Appendix%20B%20to%20Part%2030",
+      "status": "in force",
+      "effective": null,
+      "license": "US federal government work, public domain"
+    },
+    {
+      "id": "bu-expense",
+      "title": "BU 6.4.1 Travel and Business Expense Policy",
+      "short": "BU Travel & Business Expense Policy",
+      "publisher": "Boston University",
+      "format": "bu",
+      "file": "bu-travel-business-expense.html",
+      "url": "https://www.bu.edu/policies/6-4-1-travel-and-business-expense-policy/",
+      "status": "in force",
+      "effective": null,
+      "license": "Boston University; public web page, used locally for coursework with citation"
+    },
+    {
+      "id": "bu-retention",
+      "title": "BU Record Retention Table",
+      "short": "BU Record Retention Table",
+      "publisher": "Boston University",
+      "format": "bu",
+      "table_rows": true,
+      "file": "bu-record-retention-table.html",
+      "url": "https://www.bu.edu/policies/record-retention-table/",
+      "status": "in force",
+      "effective": null,
+      "license": "Boston University; public web page, used locally for coursework with citation"
+    },
+    {
+      "id": "bu-data-protection",
+      "title": "BU Data Protection Standards",
+      "short": "BU Data Protection Standards",
+      "publisher": "Boston University",
+      "format": "bu",
+      "file": "bu-data-protection-standards.html",
+      "url": "https://www.bu.edu/policies/data-protection-standards/",
+      "status": "in force",
+      "effective": null,
+      "license": "Boston University; public web page, used locally for coursework with citation"
+    },
+    {
+      "id": "bu-data-classification",
+      "title": "BU Data Classification Standard",
+      "short": "BU Data Classification Standard",
+      "publisher": "Boston University",
+      "format": "bu",
+      "file": "bu-data-classification-standard.html",
+      "url": "https://www.bu.edu/policies/data-classification-standard/",
+      "status": "in force",
+      "effective": null,
+      "license": "Boston University; public web page, used locally for coursework with citation"
+    },
+    {
+      "id": "bu-data-lifecycle",
+      "title": "BU Data Lifecycle Management Standard",
+      "short": "BU Data Lifecycle Standard",
+      "publisher": "Boston University",
+      "format": "bu",
+      "file": "bu-data-lifecycle-management.html",
+      "url": "https://www.bu.edu/policies/data-lifecycle-management-standard/",
+      "status": "in force",
+      "effective": null,
+      "license": "Boston University; public web page, used locally for coursework with citation"
+    },
+    {
+      "id": "bu-infosec",
+      "title": "BU Information Security Policy",
+      "short": "BU Information Security Policy",
+      "publisher": "Boston University",
+      "format": "bu",
+      "file": "bu-information-security-policy.html",
+      "url": "https://www.bu.edu/policies/information-security-policy/",
+      "status": "in force",
+      "effective": null,
+      "license": "Boston University; public web page, used locally for coursework with citation"
+    },
+    {
+      "id": "bu-acceptable-use",
+      "title": "BU Conditions of Use and Policy on Computing Ethics (Acceptable Use)",
+      "short": "BU Acceptable Use Policy",
+      "publisher": "Boston University",
+      "format": "bu",
+      "file": "bu-acceptable-use.html",
+      "url": "https://www.bu.edu/policies/acceptable-use-of-computing-services-policy/",
+      "status": "in force",
+      "effective": null,
+      "license": "Boston University; public web page, used locally for coursework with citation"
+    },
+    {
+      "id": "bu-log-retention",
+      "title": "BU Log Collection, Analysis, and Retention Standard",
+      "short": "BU Log Retention Standard",
+      "publisher": "Boston University",
+      "format": "bu",
+      "file": "bu-log-retention-standard.html",
+      "url": "https://www.bu.edu/policies/log-collection-analysis-and-retention-standard/",
+      "status": "in force",
+      "effective": "2026-05",
+      "license": "Boston University; public web page, used locally for coursework with citation"
+    }
+  ]
+}
